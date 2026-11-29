@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+
+  --color-ink: #14191f;
+  --color-ink-soft: #0f172a;
+  --color-muted: #525866;
+  --color-pearl: #f1f3f6;
+  --color-pearl-dark: #e9ecef;
+  --color-card: #eceef2;
+  --color-lime: #c5e58e;
+  --color-pill: #1c1f24;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-pearl);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Bento layout: areas change per breakpoint so the DOM order stays semantic. */
+.bento {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "int met"
+    "tr  tr"
+    "st  ph"
+    "q   q";
+  grid-auto-rows: minmax(190px, auto);
+}
+
+.bento > [data-area="int"] { grid-area: int; }
+.bento > [data-area="met"] { grid-area: met; }
+.bento > [data-area="tr"]  { grid-area: tr; min-height: 420px; }
+.bento > [data-area="st"]  { grid-area: st; }
+.bento > [data-area="ph"]  { grid-area: ph; }
+.bento > [data-area="q"]   { grid-area: q; }
+
+@media (min-width: 640px) {
+  .bento {
+    grid-template-areas:
+      "int tr"
+      "met tr"
+      "st  ph"
+      "q   q";
+    grid-auto-rows: 200px;
+  }
+  .bento > [data-area="tr"] { min-height: 0; }
+}
+
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: 1fr 1.04fr 1fr 1fr;
+    grid-template-areas:
+      "int tr st ph"
+      "met tr q  q";
+    grid-auto-rows: 200px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .animate-marquee { animation: none; }
 }
