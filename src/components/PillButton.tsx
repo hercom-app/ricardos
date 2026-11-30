@@ -6,7 +6,7 @@ type PillButtonProps = ComponentProps<"a"> & {
 
 const sizes = {
   sm: "h-10 px-6 text-sm",
-  md: "h-11 px-6 text-[15px]",
+  md: "h-11 px-6 text-base",
 };
 
 export function PillButton({ size = "md", className = "", children, ...props }: PillButtonProps) {

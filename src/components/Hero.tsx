@@ -21,7 +21,7 @@ export function Hero() {
         </PillButton>
         <a
           href="#servicios"
-          className="inline-flex h-11 items-center rounded-full border border-white/80 bg-white/70 px-6 text-[15px] font-medium text-ink shadow-sm transition hover:bg-white"
+          className="inline-flex h-11 items-center rounded-full border border-white/80 bg-white/70 px-6 text-base font-medium text-ink shadow-sm transition hover:bg-white"
         >
           Explora nuestras Soluciones
         </a>

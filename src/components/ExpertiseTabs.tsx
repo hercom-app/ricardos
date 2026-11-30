@@ -93,7 +93,7 @@ export function ExpertiseTabs() {
               aria-selected={selected}
               aria-controls={`panel-${t.id}`}
               onClick={() => select(t.id)}
-              className={`relative flex-1 shrink-0 px-2 pb-3 sm:px-4 pt-1 text-[13px] whitespace-nowrap transition-colors ${
+              className={`relative flex-1 shrink-0 px-2 pb-3 sm:px-4 pt-1 text-sm whitespace-nowrap transition-colors ${
                 selected ? "font-medium text-ink" : "text-muted hover:text-ink"
               }`}
             >
@@ -116,15 +116,15 @@ export function ExpertiseTabs() {
         className="mx-auto mt-8 grid max-w-[880px] gap-6 rounded-[20px] border border-white/80 bg-card p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_32px_-16px_rgba(20,25,31,0.14)] sm:p-7 md:grid-cols-[1fr_1.05fr] md:items-stretch"
       >
         <div key={tab.id} className="flex flex-col animate-[fadeIn_.35s_ease-out]">
-          <p className="text-[15px] font-medium text-ink">{tab.title}</p>
-          <p className="mt-3 text-[13px] leading-[1.6] text-muted">{tab.body}</p>
+          <p className="text-base font-medium text-ink">{tab.title}</p>
+          <p className="mt-3 text-sm leading-[1.6] text-muted">{tab.body}</p>
 
           <div className="mt-6 md:mt-auto">
-            <p className="text-[13px] font-medium text-ink">{tab.owner}</p>
-            <p className="text-xs text-muted">{tab.role}</p>
+            <p className="text-sm font-medium text-ink">{tab.owner}</p>
+            <p className="text-sm text-muted">{tab.role}</p>
 
             <div className="mt-5">
-              <div className="mb-1.5 flex justify-between text-[11px] text-muted">
+              <div className="mb-1.5 flex justify-between text-xs text-muted">
                 <span>{tab.progressLabel}</span>
               </div>
               <div className="h-1 w-full overflow-hidden rounded-full bg-white">

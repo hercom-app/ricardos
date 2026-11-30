@@ -20,7 +20,7 @@ export function MetricTile({ value, accent, label, tone }: MetricTileProps) {
         {value}
         {accent && <span className="ml-1.5 text-[0.42em] tracking-[-0.01em] text-[#A3A8B1]">{accent}</span>}
       </p>
-      <p className="max-w-[150px] text-xs leading-snug text-muted">{label}</p>
+      <p className="max-w-[170px] text-sm leading-snug text-muted">{label}</p>
     </div>
   );
 }

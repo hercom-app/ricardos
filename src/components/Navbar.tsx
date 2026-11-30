@@ -25,7 +25,7 @@ export function Navbar() {
             <span className="text-[15px] font-bold tracking-[-0.04em]" style={{ color: "#2562ED" }}>
               RICARDOS
             </span>
-            <span className="mt-[3px] text-[11px] font-semibold tracking-[0.16em]" style={{ color: "#2562ED" }}>
+            <span className="mt-[3px] text-xs font-semibold tracking-[0.16em]" style={{ color: "#2562ED" }}>
               &amp; MAS SAC
             </span>
           </span>
@@ -36,7 +36,7 @@ export function Navbar() {
             <li key={link.label}>
               <a
                 href={link.href}
-                className="rounded-full px-4 py-1.5 text-[13px] text-muted transition-colors hover:bg-white/70 hover:text-ink"
+                className="rounded-full px-4 py-1.5 text-sm text-muted transition-colors hover:bg-white/70 hover:text-ink"
               >
                 {link.label}
               </a>
@@ -68,7 +68,7 @@ export function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-sm text-muted hover:bg-pearl hover:text-ink"
+                  className="block rounded-xl px-4 py-3 text-base text-muted hover:bg-pearl hover:text-ink"
                 >
                   {link.label}
                 </a>

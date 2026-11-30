@@ -44,7 +44,7 @@ export function Onboarding() {
           <h3 className="text-[22px] leading-[1.25] font-medium tracking-[-0.02em] text-ink sm:text-[24px]">
             Transforma tu gestión con una solución integral y fácil de mantener.
           </h3>
-          <p className="mt-3 text-[13px] leading-[1.6] text-muted">
+          <p className="mt-3 text-sm leading-[1.6] text-muted">
             Integramos tus procesos operativos con consultores expertos enfocados en tu sector y tecnología
             amigable, de fácil mantenimiento y actualización continua.
           </p>
@@ -56,8 +56,8 @@ export function Onboarding() {
                   <Check className="size-3" strokeWidth={3} />
                 </span>
                 <div>
-                  <p className="text-[13px] font-semibold text-ink">{b.title}</p>
-                  <p className="mt-1 text-xs leading-[1.55] text-muted">{b.body}</p>
+                  <p className="text-sm font-semibold text-ink">{b.title}</p>
+                  <p className="mt-1 text-sm leading-[1.6] text-muted sm:text-base">{b.body}</p>
                 </div>
               </li>
             ))}
@@ -76,12 +76,12 @@ export function Onboarding() {
           </div>
 
           <div className="absolute right-3 -bottom-2 w-[230px] rounded-2xl border border-white bg-white/95 p-4 shadow-[0_18px_40px_-14px_rgba(20,25,31,0.35)] backdrop-blur sm:right-[-18px] md:bottom-6">
-            <p className="text-[11px] font-semibold text-ink">Módulos RHAFIS</p>
-            <p className="text-[10px] text-muted">Adopción por área</p>
+            <p className="text-xs font-semibold text-ink">Módulos RHAFIS</p>
+            <p className="text-xs text-muted">Adopción por área</p>
             <ul className="mt-3 space-y-2">
               {modules.map((m) => (
                 <li key={m.name} className="grid grid-cols-[64px_1fr] items-center gap-2">
-                  <span className="text-[10px] text-muted">{m.name}</span>
+                  <span className="text-xs text-muted">{m.name}</span>
                   <span className="h-1.5 overflow-hidden rounded-full bg-[#EEF0F3]">
                     <span className="block h-full rounded-full bg-ink" style={{ width: `${m.value}%` }} />
                   </span>

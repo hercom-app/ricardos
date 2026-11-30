@@ -12,7 +12,7 @@ const servicios = [
 ];
 
 const fieldClass =
-  "w-full rounded-xl border border-white/80 bg-white/80 px-3 py-2.5 text-sm text-ink outline-none transition focus:border-blue-300 focus:ring-2 focus:ring-blue-200/60";
+  "w-full rounded-xl border border-white/80 bg-white/80 px-3 py-2.5 text-base text-ink outline-none transition focus:border-blue-300 focus:ring-2 focus:ring-blue-200/60";
 
 export function ContactSection() {
   const [sending, setSending] = useState(false);
@@ -63,7 +63,7 @@ export function ContactSection() {
         <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">
           Conversemos sobre tu proyecto
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-sm text-muted">
+        <p className="mx-auto mt-2 max-w-xl text-base text-muted">
           Cuéntanos qué necesitas y uno de nuestros especialistas se pondrá en contacto contigo.
         </p>
       </div>
@@ -71,7 +71,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-3xl rounded-2xl border border-white/80 bg-white/70 p-6 shadow-[0_12px_32px_-16px_rgba(20,25,31,0.14)] backdrop-blur sm:p-8">
         {resp.msg && (
           <div
-            className={`mb-5 rounded-xl px-4 py-3 text-sm ${
+            className={`mb-5 rounded-xl px-4 py-3 text-base ${
               resp.ok
                 ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
                 : "border border-rose-200 bg-rose-50 text-rose-800"
@@ -85,8 +85,8 @@ export function ContactSection() {
           <input type="hidden" name="_ajax" value="1" />
 
           <fieldset className="md:col-span-2">
-            <legend className="mb-2 text-sm font-medium text-ink">Servicios de interés</legend>
-            <div className="grid grid-cols-1 gap-2 text-sm text-muted sm:grid-cols-2 lg:grid-cols-3">
+            <legend className="mb-2 text-base font-medium text-ink">Servicios de interés</legend>
+            <div className="grid grid-cols-1 gap-2 text-base text-muted sm:grid-cols-2 lg:grid-cols-3">
               {servicios.map((s) => (
                 <label key={s.id} className="flex items-center gap-2 rounded-lg bg-white/50 px-2 py-1">
                   <input type="checkbox" name="servicios[]" value={s.id} className="rounded border-slate-300" />
@@ -104,16 +104,16 @@ export function ContactSection() {
           <Field label="País" name="pais" />
 
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm font-medium text-ink">Asunto</label>
+            <label className="mb-1 block text-base font-medium text-ink">Asunto</label>
             <input type="text" name="asunto" className={fieldClass} />
           </div>
 
           <div className="md:col-span-2">
-            <label className="mb-1 block text-sm font-medium text-ink">Mensaje</label>
+            <label className="mb-1 block text-base font-medium text-ink">Mensaje</label>
             <textarea name="mensaje" rows={5} className={fieldClass} />
           </div>
 
-          <div className="md:col-span-2 flex items-start gap-2 text-sm text-muted">
+          <div className="md:col-span-2 flex items-start gap-2 text-base text-muted">
             <input type="checkbox" id="chk_pp" name="chk_pp" className="mt-1 rounded border-slate-300" required />
             <label htmlFor="chk_pp">
               He leído y acepto las políticas de privacidad.
@@ -124,7 +124,7 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex h-11 items-center rounded-full bg-pill px-6 text-sm font-medium text-white shadow-[0_8px_20px_-6px_rgba(20,25,31,0.45)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 items-center rounded-full bg-pill px-6 text-base font-medium text-white shadow-[0_8px_20px_-6px_rgba(20,25,31,0.45)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {sending ? "Enviando..." : "Contactarnos"}
             </button>
@@ -148,7 +148,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-1 block text-sm font-medium text-ink">{label}</label>
+      <label className="mb-1 block text-base font-medium text-ink">{label}</label>
       <input type={type} name={name} required={required} className={fieldClass} />
     </div>
   );

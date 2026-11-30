@@ -21,7 +21,7 @@ export function SolutionsSection() {
         <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">
           Evoluciona con nuestras soluciones
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-sm text-muted">Despliega soluciones modernas.</p>
+        <p className="mx-auto mt-2 max-w-xl text-base text-muted">Despliega soluciones modernas.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -31,7 +31,7 @@ export function SolutionsSection() {
             className="rounded-2xl border border-white/80 bg-card p-6 shadow-[0_12px_32px_-16px_rgba(20,25,31,0.14)]"
           >
             <h3 className="text-lg font-medium text-ink">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
+            <p className="mt-2 text-base leading-relaxed text-muted">{s.body}</p>
           </article>
         ))}
       </div>

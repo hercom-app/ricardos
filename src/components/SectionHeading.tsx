@@ -10,7 +10,7 @@ export function SectionHeading({ title, subtitle, className = "" }: SectionHeadi
       <h2 className="mx-auto max-w-[620px] text-[28px] leading-[1.15] font-medium tracking-[-0.03em] text-ink sm:text-[36px]">
         {title}
       </h2>
-      {subtitle && <p className="mx-auto mt-3 max-w-[520px] text-[13px] leading-[1.55] text-muted">{subtitle}</p>}
+      {subtitle && <p className="mx-auto mt-3 max-w-[580px] text-sm leading-[1.6] text-muted sm:text-base">{subtitle}</p>}
     </div>
   );
 }

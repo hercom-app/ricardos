@@ -3,6 +3,11 @@
 @theme inline {
   --font-sans: var(--font-inter);
 
+  /* Lectura cómoda: cuerpo ~16px (antes xs/sm muy pequeños). */
+  --text-xs: 0.9375rem;
+  --text-sm: 1rem;
+  --text-base: 1.0625rem;
+
   --color-ink: #14191f;
   --color-ink-soft: #0f172a;
   --color-muted: #525866;

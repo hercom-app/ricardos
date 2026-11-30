@@ -56,7 +56,7 @@ export function Faq() {
                   aria-expanded={expanded}
                   aria-controls={`faq-a-${i}`}
                   onClick={() => setOpen(expanded ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[13px] font-medium text-ink"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium text-ink"
                 >
                   {item.q}
                   <Plus
@@ -73,7 +73,7 @@ export function Faq() {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-4 text-xs leading-[1.6] text-muted">{item.a}</p>
+                  <p className="px-5 pb-4 text-sm leading-[1.65] text-muted sm:text-base">{item.a}</p>
                 </div>
               </div>
             </li>
