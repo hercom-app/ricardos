@@ -1,7 +1,5 @@
 import { getMailConfig, sendTeamLeadEmail, sendVisitorConfirmation } from "@/lib/mail";
 
-export const runtime = "nodejs";
-
 export async function POST(request: Request) {
   const form = await request.formData();
 
