@@ -19,11 +19,11 @@ const benefits = [
 ];
 
 const modules = [
-  { name: "Logística", value: 92 },
-  { name: "Finanzas", value: 78 },
-  { name: "Comercial", value: 64 },
-  { name: "RR. HH.", value: 55 },
-  { name: "Contabilidad", value: 86 },
+  { name: "Logística", value: 97 },
+  { name: "Finanzas", value: 94 },
+  { name: "Comercial", value: 86 },
+  { name: "RR. HH.", value: 93 },
+  { name: "Contabilidad", value: 96 },
 ];
 
 export function Onboarding() {
@@ -76,9 +76,9 @@ export function Onboarding() {
               />
             </div>
 
-          <div className="absolute top-1/2 left-1/2 z-10 w-[252px] rounded-2xl border border-white bg-white/95 p-4 shadow-[0_18px_40px_-14px_rgba(20,25,31,0.35)] backdrop-blur">
+          <div className="absolute top-1/2 left-1/2 z-10 w-[268px] rounded-2xl border border-white bg-white/95 p-4 shadow-[0_18px_40px_-14px_rgba(20,25,31,0.35)] backdrop-blur">
             <p className="text-xs font-semibold text-ink">Módulos RHAFIS</p>
-            <p className="text-xs text-muted">Adopción por área</p>
+            <p className="text-xs text-muted">Adopción promedio por área</p>
             <ul className="mt-3 space-y-2">
               {modules.map((m) => (
                 <li key={m.name} className="grid grid-cols-[5.75rem_1fr] items-center gap-2.5">

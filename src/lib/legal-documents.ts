@@ -31,7 +31,7 @@ export const legalDocuments: Record<LegalDocId, LegalDocument> = {
       {
         title: "2. Datos que podemos recopilar",
         paragraphs: [
-          "Datos identificativos y de contacto: nombres, apellidos, correo electrónico, teléfono, empresa y país.",
+          "Datos identificativos y de contacto: nombres, apellidos, correo electrónico, teléfono y empresa.",
           "Datos que usted nos facilita voluntariamente en formularios, correos, cotizaciones o reuniones (asunto, mensaje, servicios de interés).",
           "Datos técnicos de navegación: dirección IP, tipo de navegador, páginas visitadas, fecha y hora de acceso, cookies y tecnologías similares cuando utiliza nuestro sitio web.",
         ],

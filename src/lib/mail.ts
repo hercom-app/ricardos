@@ -1,9 +1,7 @@
-import { join } from "node:path";
 import nodemailer from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 
 const SITE = "https://www.ricardosymas.com";
-const LOGO_CID = "ricardos-logo";
 
 export type MailConfig = {
   host: string;
@@ -23,7 +21,6 @@ export type ContactPayload = {
   correo: string;
   telefono: string;
   empresa: string;
-  pais: string;
   asunto: string;
   mensaje: string;
   servicios: string[];
@@ -68,14 +65,6 @@ function createTransport(config: MailConfig) {
   return nodemailer.createTransport(options);
 }
 
-function logoAttachment() {
-  return {
-    filename: "logo-mark.png",
-    path: join(process.cwd(), "public", "logo-mark.png"),
-    cid: LOGO_CID,
-  };
-}
-
 function wrapEmail(body: string) {
   return `<!DOCTYPE html>
 <html lang="es">
@@ -98,10 +87,21 @@ function wrapEmail(body: string) {
 </html>`;
 }
 
-function logoRow() {
+function logoRow(siteUrl: string) {
+  const mark = `${siteUrl}/logo-mark.png`;
   return `<tr>
     <td style="padding:0 0 28px;">
-      <img src="cid:${LOGO_CID}" width="44" height="46" alt="Ricardos y Más" style="display:block;border:0;width:44px;height:auto;" />
+      <table role="presentation" cellpadding="0" cellspacing="0">
+        <tr>
+          <td valign="middle" style="padding:0 10px 0 0;">
+            <img src="${mark}" width="42" height="44" alt="Ricardos y Más" style="display:block;border:0;width:42px;height:auto;" />
+          </td>
+          <td valign="middle">
+            <p style="margin:0;font-size:15px;line-height:1;font-weight:700;letter-spacing:-0.03em;color:#2C4A6E;font-family:Arial,Helvetica,sans-serif;">RICARDOS</p>
+            <p style="margin:4px 0 0;font-size:11px;line-height:1;font-weight:500;letter-spacing:0.18em;color:#6B8499;font-family:Arial,Helvetica,sans-serif;">&amp; MÁS</p>
+          </td>
+        </tr>
+      </table>
     </td>
   </tr>`;
 }
@@ -168,7 +168,6 @@ function payloadDetailsHtml(payload: ContactPayload) {
     ${fieldRow("Correo electrónico", payload.correo)}
     ${fieldRow("Teléfono", payload.telefono)}
     ${fieldRow("Empresa", payload.empresa)}
-    ${fieldRow("País", payload.pais)}
     ${fieldRow("Asunto", payload.asunto)}
     ${servicesRow(payload.servicios)}
     ${fieldRow("Mensaje", payload.mensaje)}
@@ -182,7 +181,6 @@ function payloadDetailsText(payload: ContactPayload) {
     `Correo electrónico: ${payload.correo}`,
     payload.telefono ? `Teléfono: ${payload.telefono}` : null,
     payload.empresa ? `Empresa: ${payload.empresa}` : null,
-    payload.pais ? `País: ${payload.pais}` : null,
     payload.asunto ? `Asunto: ${payload.asunto}` : null,
     "",
     "Preferencia de servicios:",
@@ -210,7 +208,7 @@ function fullName(payload: ContactPayload) {
 
 function teamHtml(config: MailConfig, payload: ContactPayload) {
   const body = `
-    ${logoRow()}
+    ${logoRow(config.siteUrl)}
     <tr>
       <td style="padding:0 0 6px;">
         <p style="margin:0;font-size:13px;color:#9ca3af;">Nueva solicitud web</p>
@@ -232,7 +230,7 @@ function visitorHtml(config: MailConfig, payload: ContactPayload) {
   const nombre = escapeHtml(payload.nombres);
 
   const body = `
-    ${logoRow()}
+    ${logoRow(config.siteUrl)}
     <tr>
       <td style="padding:8px 0 8px;">
         <p style="margin:0;font-size:14px;color:#9ca3af;">Solicitud recibida</p>
@@ -247,7 +245,7 @@ function visitorHtml(config: MailConfig, payload: ContactPayload) {
       <td style="padding:0 0 28px;">
         <p style="margin:0;font-size:16px;line-height:1.65;color:#374151;">
           Hola ${nombre}. Guardamos tu solicitud. Un especialista de Ricardos y Más la revisará
-          y te escribirá con la cotización. Este es el resumen de lo que nos enviaste:
+          y te escribirá lo más pronto posible. Este es el resumen de lo que nos enviaste:
         </p>
       </td>
     </tr>
@@ -277,7 +275,6 @@ export async function sendTeamLeadEmail(config: MailConfig, payload: ContactPayl
     subject,
     text: teamText(payload),
     html: teamHtml(config, payload),
-    attachments: [logoAttachment()],
   });
 }
 
@@ -286,7 +283,7 @@ export async function sendVisitorConfirmation(config: MailConfig, payload: Conta
   const text = [
     `Hola ${payload.nombres},`,
     "",
-    "Guardamos tu solicitud. Un especialista de Ricardos y Más la revisará y te escribirá con la cotización.",
+    "Guardamos tu solicitud. Un especialista de Ricardos y Más la revisará y te escribirá lo más pronto posible.",
     "Este es el resumen de lo que nos enviaste:",
     "",
     payloadDetailsText(payload),
@@ -301,7 +298,6 @@ export async function sendVisitorConfirmation(config: MailConfig, payload: Conta
     subject: "Recibimos tu requerimiento — Ricardos y Más",
     text,
     html: visitorHtml(config, payload),
-    attachments: [logoAttachment()],
   });
 }
 

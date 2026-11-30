@@ -1,8 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { CheckCircle2, Circle, Mail, MapPin, Phone } from "lucide-react";
 import { LegalLink } from "@/components/legal/LegalLink";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^\d{9}$/;
 
 type Service = {
   id: string;
@@ -36,16 +39,11 @@ const services: Service[] = [
   },
 ];
 
-const locations = [
-  {
-    title: "Chorrillos, Lima — Perú",
-    lines: [
-      "Av. Huaylas Nro. 914 Urb. San Juan",
-      "Distrito / Ciudad: Chorrillos",
-      "Departamento: Lima",
-      "País: Perú",
-    ],
-  },
+const addressLines = [
+  "Av. Huaylas Nro. 914 Urb. San Juan",
+  "Chorrillos",
+  "Lima",
+  "Perú",
 ];
 
 const channels = [
@@ -68,6 +66,28 @@ export function ContactSection() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    const data = new FormData(form);
+    const nombres = String(data.get("nombres") ?? "").trim();
+    const apellidos = String(data.get("apellidos") ?? "").trim();
+    const correo = String(data.get("correo_electronico") ?? "").trim();
+    const telefono = String(data.get("telefono") ?? "").replace(/\D/g, "");
+    const asunto = String(data.get("asunto") ?? "").trim();
+    const mensaje = String(data.get("mensaje") ?? "").trim();
+
+    if (!nombres || !apellidos || !correo || !telefono || !asunto || !mensaje) {
+      setResp({ ok: false, msg: "Completa todos los campos obligatorios. Empresa es opcional." });
+      return;
+    }
+
+    if (!correo.includes("@") || !EMAIL_RE.test(correo)) {
+      setResp({ ok: false, msg: "El correo debe incluir @ y ser válido." });
+      return;
+    }
+
+    if (!PHONE_RE.test(telefono)) {
+      setResp({ ok: false, msg: "El teléfono debe tener 9 dígitos." });
+      return;
+    }
 
     if (selected.length === 0) {
       setResp({ ok: false, msg: "Selecciona al menos un servicio de tu interés." });
@@ -83,6 +103,7 @@ export function ContactSection() {
     setResp({ ok: null, msg: "" });
 
     const formData = new FormData(form);
+    formData.set("telefono", telefono);
     for (const s of services) {
       if (selected.includes(s.id)) formData.append("servicios[]", s.title);
     }
@@ -115,7 +136,7 @@ export function ContactSection() {
             Ponte en contacto con nosotros
           </h2>
           <p className="mt-3 text-base leading-relaxed text-balance text-slate-600">
-            Completa el formulario o indícanos qué necesitas para coordinar una reunión.
+            Indícanos qué necesitas para coordinar una reunión.
           </p>
         </header>
 
@@ -145,17 +166,33 @@ export function ContactSection() {
                 required
                 wide
               />
-              <Field label="Teléfono" name="telefono" type="tel" placeholder="+51" />
+              <Field
+                label="Teléfono"
+                name="telefono"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel"
+                placeholder="937244089"
+                required
+                maxLength={9}
+                pattern="[0-9]{9}"
+                onInput={(e) => {
+                  const el = e.currentTarget;
+                  el.value = el.value.replace(/\D/g, "").slice(0, 9);
+                }}
+              />
               <Field label="Empresa" name="empresa" placeholder="Tu empresa" />
-              <Field label="País" name="pais" placeholder="Perú" />
-              <Field label="Asunto" name="asunto" placeholder="¿En qué te ayudamos?" />
+              <Field label="Asunto" name="asunto" placeholder="¿En qué te ayudamos?" required wide />
 
               <div className="sm:col-span-2">
-                <FieldLabel htmlFor="mensaje">Mensaje</FieldLabel>
+                <FieldLabel htmlFor="mensaje" required>
+                  Mensaje
+                </FieldLabel>
                 <textarea
                   id="mensaje"
                   name="mensaje"
                   rows={5}
+                  required
                   placeholder="Escribe tu mensaje"
                   className={`${fieldClass} min-h-[8.5rem] py-3`}
                 />
@@ -186,26 +223,10 @@ export function ContactSection() {
                 </button>
               </div>
             </form>
-
-            <div className="mt-8">
-              <p className="text-sm font-semibold text-ink">También puedes contactarnos por</p>
-              <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-                {channels.map(({ Icon, label, value, href }) => (
-                  <li key={label}>
-                    <a href={href} className="flex items-center gap-3 text-sm text-slate-700 hover:text-ink">
-                      <span className="grid size-9 place-items-center rounded-full border border-slate-200 bg-slate-50">
-                        <Icon className="size-4" strokeWidth={1.75} aria-label={label} />
-                      </span>
-                      {value}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">
-            <h3 className="text-base font-semibold text-ink">Con nuestros servicios puedes</h3>
+            <h3 className="text-base font-semibold text-ink">Con nuestros servicios puedes lograr más</h3>
             <p className="mt-1 text-sm text-slate-500">Marca los que te interesan.</p>
 
             <ul className="mt-5 space-y-2">
@@ -238,23 +259,39 @@ export function ContactSection() {
                 );
               })}
             </ul>
+          </div>
 
-            <div className="mt-10 border-t border-slate-100 pt-8">
-              {locations.map((loc) => (
-                <div key={loc.title}>
-                  <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                    <MapPin className="size-4" strokeWidth={1.75} aria-hidden />
-                    {loc.title}
-                  </p>
-                  <p className="mt-2 pl-6 text-sm leading-relaxed text-slate-600">
-                    {loc.lines.map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </p>
-                </div>
+          <div className="lg:col-span-7">
+            <p className="text-sm font-semibold text-ink">También puedes contactarnos por</p>
+            <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+              {channels.map(({ Icon, label, value, href }) => (
+                <li key={label}>
+                  <a href={href} className="flex items-center gap-3 text-sm text-slate-700 hover:text-ink">
+                    <span className="grid size-9 place-items-center rounded-full border border-slate-200 bg-slate-50">
+                      <Icon className="size-4" strokeWidth={1.75} aria-label={label} />
+                    </span>
+                    {value}
+                  </a>
+                </li>
               ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-5 lg:col-start-8">
+            <p className="hidden text-sm font-semibold text-ink lg:block" aria-hidden>
+              &nbsp;
+            </p>
+            <div className="flex items-start gap-3 text-sm text-slate-700 lg:mt-4">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-slate-200 bg-slate-50">
+                <MapPin className="size-4" strokeWidth={1.75} aria-hidden />
+              </span>
+              <p className="leading-relaxed">
+                {addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
             </div>
           </div>
         </div>
@@ -279,6 +316,7 @@ function Field({
   placeholder,
   required = false,
   wide = false,
+  ...inputProps
 }: {
   label: string;
   name: string;
@@ -286,13 +324,21 @@ function Field({
   placeholder?: string;
   required?: boolean;
   wide?: boolean;
-}) {
+} & Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "name" | "type" | "placeholder" | "required" | "className">) {
   return (
     <div className={wide ? "sm:col-span-2" : "sm:col-span-1"}>
       <FieldLabel htmlFor={name} required={required}>
         {label}
       </FieldLabel>
-      <input id={name} type={type} name={name} required={required} placeholder={placeholder} className={fieldClass} />
+      <input
+        id={name}
+        type={type}
+        name={name}
+        required={required}
+        placeholder={placeholder}
+        className={fieldClass}
+        {...inputProps}
+      />
     </div>
   );
 }

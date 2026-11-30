@@ -7,20 +7,23 @@ export async function POST(request: Request) {
     nombres: String(form.get("nombres") ?? "").trim(),
     apellidos: String(form.get("apellidos") ?? "").trim(),
     correo: String(form.get("correo_electronico") ?? "").trim(),
-    telefono: String(form.get("telefono") ?? "").trim(),
+    telefono: String(form.get("telefono") ?? "").replace(/\D/g, ""),
     empresa: String(form.get("empresa") ?? "").trim(),
-    pais: String(form.get("pais") ?? "").trim(),
     asunto: String(form.get("asunto") ?? "").trim(),
     mensaje: String(form.get("mensaje") ?? "").trim(),
     servicios: form.getAll("servicios[]").map((s) => String(s).trim()).filter(Boolean),
   };
 
-  if (!payload.nombres || !payload.apellidos || !payload.correo) {
-    return Response.json({ ok: false, msg: "Completa nombres, apellidos y correo." }, { status: 400 });
+  if (!payload.nombres || !payload.apellidos || !payload.correo || !payload.telefono || !payload.asunto || !payload.mensaje) {
+    return Response.json({ ok: false, msg: "Completa todos los campos obligatorios." }, { status: 400 });
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.correo)) {
-    return Response.json({ ok: false, msg: "Correo no válido." }, { status: 400 });
+  if (!payload.correo.includes("@") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.correo)) {
+    return Response.json({ ok: false, msg: "El correo debe incluir @ y ser válido." }, { status: 400 });
+  }
+
+  if (!/^\d{9}$/.test(payload.telefono)) {
+    return Response.json({ ok: false, msg: "El teléfono debe tener 9 dígitos." }, { status: 400 });
   }
 
   if (payload.servicios.length === 0) {
