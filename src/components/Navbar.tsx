@@ -6,7 +6,6 @@ import { Menu, X } from "lucide-react";
 import { PillButton } from "./PillButton";
 
 const links = [
-  { label: "Servicios", href: "#servicios" },
   { label: "Experiencia", href: "#experiencia" },
   { label: "Soluciones", href: "#soluciones" },
   { label: "FAQ", href: "#faq" },
@@ -19,19 +18,22 @@ export function Navbar() {
   return (
     <header className="relative z-20">
       <nav className="mx-auto flex h-[58px] max-w-[1040px] items-center justify-between px-5 lg:px-[38px]">
-        <a href="#" className="flex items-center gap-2">
-          <Image src="/logo-mark.png" alt="" width={42} height={44} className="h-11 w-auto" priority />
+        <a href="#" className="flex items-center gap-2.5" aria-label="Ricardos y Más">
+          <Image
+            src="/logo-mark.png"
+            alt=""
+            width={42}
+            height={44}
+            className="h-10 w-auto opacity-90 brightness-[0.96] saturate-[0.72]"
+            priority
+          />
           <span className="flex flex-col leading-none">
-            <span className="text-[15px] font-bold tracking-[-0.04em]" style={{ color: "#2562ED" }}>
-              RICARDOS
-            </span>
-            <span className="mt-[3px] text-xs font-semibold tracking-[0.16em]" style={{ color: "#2562ED" }}>
-              &amp; MAS SAC
-            </span>
+            <span className="text-[15px] font-semibold tracking-[-0.03em] text-[#2C4A6E]">RICARDOS</span>
+            <span className="mt-[4px] text-[11px] font-medium tracking-[0.18em] text-[#6B8499]">&amp; MÁS</span>
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 rounded-b-xl border-x border-b border-white/70 bg-white/25 px-6 py-[19px] md:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
             <li key={link.label}>
               <a

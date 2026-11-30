@@ -23,7 +23,7 @@ RICARDOS/
 │   │   ├── globals.css  # Tailwind + tokens de color + grid .bento
 │   │   └── api/
 │   │       └── contact/
-│   │           └── route.ts   # POST /api/contact (Web3Forms)
+│   │           └── route.ts   # POST /api/contact (SMTP nodemailer)
 │   ├── assets/          # Imágenes importadas en componentes (@/assets/...)
 │   └── components/      # UI por secciones
 │       ├── bento/       # Grid de tarjetas del hero
@@ -32,14 +32,14 @@ RICARDOS/
 ├── next.config.ts
 ├── package.json
 ├── tsconfig.json        # alias "@/*" → "./src/*"
-└── .env.example         # WEB3FORMS_ACCESS_KEY
+└── .env.example         # SMTP (sin contraseña)
 ```
 
 ### `src/app/` — App Router
 
 - `layout.tsx`: envuelve todas las páginas. Carga **Inter** y **Plus Jakarta Sans** (`next/font`), define `metadata` (título y descripción) y aplica `globals.css`.
 - `page.tsx`: composición de la landing; no usa rutas extra (todo es una sola página con anclas `#servicios`, `#contacto`, etc.).
-- `api/contact/route.ts`: endpoint serverless compatible con Vercel; recibe `FormData` del formulario y envía correo vía [Web3Forms](https://web3forms.com).
+- `api/contact/route.ts`: endpoint serverless compatible con Vercel; recibe `FormData` del formulario y envía dos correos vía SMTP (`ventas@ricardosymas.com`).
 
 ### `public/`
 
@@ -77,7 +77,7 @@ Cada archivo es una sección o pieza reutilizable. La home los ordena así:
 ## Despliegue (Vercel)
 
 1. Conectar el repositorio; **Root Directory** = `.` (raíz del repo).
-2. Variable de entorno: `WEB3FORMS_ACCESS_KEY` (crear acceso en web3forms.com).
+2. Variables SMTP: ver [FORMULARIO-CORREO.md](./FORMULARIO-CORREO.md). Ya están en Vercel (Production y Preview).
 3. Dominio: ver [Dominio cPanel → Vercel](./DOMINIO-VERCEL.md) (registros A/CNAME, correo y caché DNS).
 
 ## Qué se eliminó del sitio anterior

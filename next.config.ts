@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  serverExternalPackages: ["nodemailer"],
+  outputFileTracingIncludes: {
+    "/api/contact": ["./public/logo-mark.png"],
+  },
   turbopack: {
     rules: {
       "*.css": {

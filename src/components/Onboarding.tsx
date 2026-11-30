@@ -36,7 +36,7 @@ export function Onboarding() {
             acompañamiento en cada etapa
           </>
         }
-        subtitle="Diagnóstico sin compromiso, hoja de ruta a tu medida y soporte continuo combinando ERP RHAFIS, desarrollos propios y servicios de TI."
+        subtitle="Diagnóstico de work flow y soporte continuo combinando ERP RHAFIS o un desarrollo propio y servicios de TI."
       />
 
       <div className="mx-auto mt-12 grid max-w-[880px] items-center gap-10 md:grid-cols-2">

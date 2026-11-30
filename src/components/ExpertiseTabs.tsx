@@ -49,7 +49,7 @@ const tabs: Tab[] = [
     bullets: [
       "Contamos con un Software ERP integral con arquitectura modular para la gestión contable y financiera, RHAFIS.",
       "Creamos páginas web, apps y software a medida para cada negocio.",
-      "Implementamos software público como el SGD ONPE en entidades del Estado.",
+      "Implementamos software como el sistema de gestión documental conectado a SIGA para entidades públicas",
     ],
     owner: "Equipo de Desarrollo",
     role: "",
@@ -102,7 +102,7 @@ export function ExpertiseTabs() {
 
   return (
     <section id="experiencia" className="mx-auto mt-20 max-w-[1040px] px-5 lg:mt-24 lg:px-[38px]">
-      <SectionHeading title="Experiencia y Especialidades" />
+      <SectionHeading title="Experiencia Y Especialidades" />
 
       <div
         role="tablist"

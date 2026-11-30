@@ -21,7 +21,7 @@ export function Hero() {
           <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2.25} />
         </PillButton>
         <a
-          href="#servicios"
+          href="#experiencia"
           className="inline-flex h-11 items-center rounded-full border border-white/80 bg-white/70 px-6 text-base font-medium text-ink shadow-sm transition hover:bg-white"
         >
           Explora nuestras Soluciones

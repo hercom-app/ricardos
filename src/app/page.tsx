@@ -11,9 +11,11 @@ import { SolutionsSection } from "@/components/SolutionsSection";
 import { Faq } from "@/components/Faq";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import { LegalShell } from "@/components/legal/LegalShell";
 
 export default function Home() {
   return (
+    <LegalShell>
     <div className="relative isolate flex-1 overflow-hidden">
       <Background />
       <Navbar />
@@ -31,5 +33,6 @@ export default function Home() {
       </main>
       <Footer />
     </div>
+    </LegalShell>
   );
 }

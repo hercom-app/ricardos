@@ -7,10 +7,6 @@ export function Background() {
       <div className="absolute -left-40 top-24 h-[520px] w-[420px] rounded-full bg-[#DCD9F5]/50 blur-[130px]" />
       <div className="absolute -right-40 top-40 h-[520px] w-[420px] rounded-full bg-[#D4E6F7]/60 blur-[130px]" />
       <div className="absolute bottom-0 left-1/2 h-[260px] w-full -translate-x-1/2 bg-gradient-to-t from-white/70 to-transparent" />
-
-      {/* Faint frame lines framing the hero, as in the shot */}
-      <div className="absolute inset-x-0 top-[58px] mx-auto hidden h-px max-w-[1040px] bg-white/70 lg:block" />
-      <div className="absolute top-0 left-1/2 hidden h-[360px] w-full max-w-[1040px] -translate-x-1/2 border-x border-white/70 lg:block" />
     </div>
   );
 }
