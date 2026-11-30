@@ -15,7 +15,7 @@ export function TranscriptCard() {
       />
       <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#3A87C4]/35 to-transparent" />
       <span className="absolute top-4 left-5 text-[22px] font-light tracking-[-0.01em] text-white drop-shadow-sm">
-        Talento
+        Consultoría
       </span>
     </Card>
   );

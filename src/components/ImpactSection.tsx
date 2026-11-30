@@ -1,6 +1,6 @@
 const metrics = [
   { value: "–25%", label: "menos tiempo promedio en desarrollo de actividades" },
-  { value: "98%", label: "confianza al término de tareas" },
+  { value: "100%", label: "confianza al término de tareas" },
   { value: "50%+", label: "ahorro potencial por optimización de procesos" },
 ];
 

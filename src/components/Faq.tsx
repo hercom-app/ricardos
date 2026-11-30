@@ -6,7 +6,7 @@ import { SectionHeading } from "./SectionHeading";
 
 const faqs = [
   {
-    q: "¿Qué servicios ofrece Ricardos y Más?",
+    q: "¿Qué servicios ofrece Ricardos & Más SAC?",
     a: "Consultoría y auditoría, desarrollo de software y servicios generales de TI, infraestructura y ciberseguridad, y servicios digitales: marketing, analítica, automatización e inteligencia artificial generativa.",
   },
   {

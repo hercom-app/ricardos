@@ -78,7 +78,7 @@ Cada archivo es una sección o pieza reutilizable. La home los ordena así:
 
 1. Conectar el repositorio; **Root Directory** = `.` (raíz del repo).
 2. Variable de entorno: `WEB3FORMS_ACCESS_KEY` (crear acceso en web3forms.com).
-3. Dominio: registros A/CNAME según el panel de Vercel.
+3. Dominio: ver [Dominio cPanel → Vercel](./DOMINIO-VERCEL.md) (registros A/CNAME, correo y caché DNS).
 
 ## Qué se eliminó del sitio anterior
 

@@ -64,30 +64,32 @@ export function Onboarding() {
           </ul>
         </div>
 
-        <div className="relative pb-10 md:pb-0">
-          <div className="relative aspect-[10/9] overflow-hidden rounded-[20px] bg-[#DCE3EA] shadow-[0_20px_40px_-24px_rgba(20,25,31,0.35)]">
-            <Image
-              src={benefitsPhoto}
-              alt="Consultor de Ricardos y Más en la oficina"
-              fill
-              sizes="(min-width: 768px) 440px, 100vw"
-              className="object-cover object-[50%_30%]"
-            />
-          </div>
+        <div className="relative pb-6 md:pb-0">
+          <div className="relative aspect-[10/9]">
+            <div className="absolute inset-0 overflow-hidden rounded-[20px] bg-[#DCE3EA] shadow-[0_20px_40px_-24px_rgba(20,25,31,0.35)]">
+              <Image
+                src={benefitsPhoto}
+                alt="Consultor de Ricardos y Más en la oficina"
+                fill
+                sizes="(min-width: 768px) 440px, 100vw"
+                className="object-cover object-[50%_30%]"
+              />
+            </div>
 
-          <div className="absolute right-3 -bottom-2 w-[230px] rounded-2xl border border-white bg-white/95 p-4 shadow-[0_18px_40px_-14px_rgba(20,25,31,0.35)] backdrop-blur sm:right-[-18px] md:bottom-6">
+          <div className="absolute top-1/2 left-1/2 z-10 w-[252px] rounded-2xl border border-white bg-white/95 p-4 shadow-[0_18px_40px_-14px_rgba(20,25,31,0.35)] backdrop-blur">
             <p className="text-xs font-semibold text-ink">Módulos RHAFIS</p>
             <p className="text-xs text-muted">Adopción por área</p>
             <ul className="mt-3 space-y-2">
               {modules.map((m) => (
-                <li key={m.name} className="grid grid-cols-[64px_1fr] items-center gap-2">
-                  <span className="text-xs text-muted">{m.name}</span>
+                <li key={m.name} className="grid grid-cols-[5.75rem_1fr] items-center gap-2.5">
+                  <span className="text-xs whitespace-nowrap text-muted">{m.name}</span>
                   <span className="h-1.5 overflow-hidden rounded-full bg-[#EEF0F3]">
                     <span className="block h-full rounded-full bg-ink" style={{ width: `${m.value}%` }} />
                   </span>
                 </li>
               ))}
             </ul>
+          </div>
           </div>
         </div>
       </div>

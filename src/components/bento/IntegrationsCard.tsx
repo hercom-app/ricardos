@@ -3,8 +3,8 @@ import { serviceIcons } from "../icons/ServiceIcons";
 
 export function IntegrationsCard() {
   return (
-    <Card area="int" className="flex flex-col justify-between bg-card p-5">
-      <ul className="flex gap-2.5">
+    <Card area="int" className="flex flex-col justify-between gap-4 bg-card p-5">
+      <ul className="flex gap-2.5 sm:gap-3">
         {serviceIcons.map(({ name, Icon, color }) => (
           <li
             key={name}
@@ -18,9 +18,7 @@ export function IntegrationsCard() {
 
       <div>
         <h3 className="text-[22px] leading-tight font-medium tracking-[-0.02em] text-ink">Servicios</h3>
-        <p className="mt-1.5 max-w-[220px] text-sm leading-snug text-muted">
-          Consultoría, software, infraestructura y transformación digital para tu empresa
-        </p>
+        <p className="mt-2 text-sm leading-snug text-muted">Infraestructura y software para tu empresa</p>
       </div>
     </Card>
   );

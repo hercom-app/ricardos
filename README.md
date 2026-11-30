@@ -16,6 +16,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 - [Estructura del proyecto Next.js](./docs/ESTRUCTURA-NEXT.md)
 - [HTML, secciones y CSS](./docs/HTML-CSS.md)
+- [Dominio: cPanel → Vercel](./docs/DOMINIO-VERCEL.md)
 
 ## Contacto en producción
 
