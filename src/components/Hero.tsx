@@ -9,7 +9,7 @@ export function Hero() {
         con Tecnología.
       </h1>
 
-      <p className="mx-auto mt-6 max-w-[560px] text-[13px] leading-[1.55] text-muted">
+      <p className="mx-auto mt-6 max-w-[640px] text-[16px] leading-[1.6] text-muted sm:text-[18px]">
         Nos apasiona ayudar a las empresas a alcanzar todo su potencial. Ofrecemos Consultoría
         Empresarial y Transformación Digital para acelerar tu crecimiento y cosechar grandes éxitos.
       </p>
